@@ -66,6 +66,7 @@ test = [
   "sphinx-gallery",
 ]
 docs = [
+  "cnsplots[all]",
   "fastcluster",
   "glasbey",
   "furo",
