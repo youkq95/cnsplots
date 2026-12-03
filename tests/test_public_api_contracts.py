@@ -599,7 +599,9 @@ def test_public_validate_anndata_import_error(monkeypatch: pytest.MonkeyPatch) -
         return real_import(name, globals, locals, fromlist, level)
 
     monkeypatch.setattr(builtins, "__import__", fake_import)
-    with pytest.raises(ImportError, match="Install with: pip install anndata"):
+    with pytest.raises(
+        ImportError, match=r"Install with: pip install 'cnsplots\[singlecell\]'"
+    ):
         cns.validation.validate_anndata(object(), "adata", "func")
 
 
@@ -798,7 +800,9 @@ def test_public_prerank_import_error(monkeypatch: pytest.MonkeyPatch) -> None:
         return real_import(name, globals, locals, fromlist, level)
 
     monkeypatch.setattr(builtins, "__import__", fake_import)
-    with pytest.raises(ImportError, match="Install with: pip install gseapy"):
+    with pytest.raises(
+        ImportError, match=r"Install with: pip install 'cnsplots\[genomics\]'"
+    ):
         cns.prerank(
             pd.DataFrame({"gene": ["a"], "rank": [1]}),
             {"set": ["A"]},
