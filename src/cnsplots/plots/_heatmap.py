@@ -1,6 +1,6 @@
 from __future__ import annotations
 
-from typing import TYPE_CHECKING, Any, cast
+from typing import TYPE_CHECKING, Any, TypeGuard, cast
 
 import matplotlib as mpl
 import matplotlib.colorbar  # noqa: F401  # ensure submodule is importable for isinstance checks
@@ -19,7 +19,6 @@ from scipy.stats import fisher_exact
 
 if TYPE_CHECKING:
     from anndata import AnnData
-    from anndata.abc import CSCDataset, CSRDataset
 
 from cnsplots._settings import settings
 import cnsplots._utils as utils
@@ -71,7 +70,7 @@ def _anndata_to_heatmap_dataframe(adata: AnnData, layer: str | None) -> pd.DataF
     return pd.DataFrame(matrix, index=adata.obs_names, columns=adata.var_names)
 
 
-def _is_anndata(obj: Any) -> bool:
+def _is_anndata(obj: Any) -> TypeGuard[AnnData]:
     try:
         from anndata import AnnData
 

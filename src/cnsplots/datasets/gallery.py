@@ -106,6 +106,7 @@ def get_showcase_data(
     """
     import numpy as np
     import pandas as pd
+
     try:
         import scanpy as sc
     except ImportError as exc:

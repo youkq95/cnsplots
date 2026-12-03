@@ -110,7 +110,13 @@ def _validate_comparison(data: pd.DataFrame, event: str, group: str) -> None:
 def _validate_logrank_variance(
     data: pd.DataFrame, duration: str, event: str, group: str
 ) -> None:
-    from lifelines.utils import group_survival_table_from_events
+    try:
+        from lifelines.utils import group_survival_table_from_events
+    except ImportError as exc:
+        raise ImportError(
+            "[_validate_logrank_variance] lifelines is required but not installed. "
+            "Install with: pip install 'cnsplots[survival]'"
+        ) from exc
 
     _validate_comparison(data, event, group)
     _, removed, observed, _ = group_survival_table_from_events(
@@ -1086,6 +1092,7 @@ def cumulativeincidenceplot(
         )
 
     import cnsplots.helpers._cmprsk as helper_cmprsk
+
     try:
         import lifelines as ll
         from lifelines.plotting import add_at_risk_counts
