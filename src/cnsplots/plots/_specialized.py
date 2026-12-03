@@ -17,6 +17,8 @@ from statsmodels.stats.multitest import multipletests
 
 if TYPE_CHECKING:
     from anndata import AnnData
+else:
+    AnnData = Any
 
 import cnsplots.helpers._roc as helper_roc
 import cnsplots.helpers._sankey as helper_sankey

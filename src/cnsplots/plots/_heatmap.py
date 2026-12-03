@@ -19,6 +19,8 @@ from scipy.stats import fisher_exact
 
 if TYPE_CHECKING:
     from anndata import AnnData
+else:
+    AnnData = Any
 
 from cnsplots._settings import settings
 import cnsplots._utils as utils
